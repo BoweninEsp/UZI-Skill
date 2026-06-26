@@ -79,6 +79,7 @@ MARKET_SCOPE: dict[str, str] = {
     "sunan": "A", "ningbo_st": "A", "liuyi_zl": "A", "liu_sh": "A",
     "gu_bl": "A", "wang_zr": "A", "xin_dd": "A",
     "ghzw": "A",            # v3.9.0 · 股海贼王 · 淘股吧实盘 · 接力/打板只在 A 股 T+1 生态有效
+    "li_jiuxin": "A",       # v3.9.2 · 手万哥 · 大 A 题材龙头波段 + 财报/情绪节点
 
     # Group G · Quant — 全球
     "simons": "all",

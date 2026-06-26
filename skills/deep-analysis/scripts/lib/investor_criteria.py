@@ -1093,6 +1093,42 @@ GHZW_RULES = [
 # MASTER REGISTRY
 # ═══════════════════════════════════════════════════════════════
 
+LI_JIUXIN_RULES = [
+    Rule("a_share_only_mainline", "大 A 热门主线明确", 5,
+         check=lambda f: f.get("market", "A") == "A" and (
+             f.get("has_positive_catalyst", False)
+             or f.get("sentiment_heat", 0) >= 70
+             or any(k in str(f.get("industry", "")) for k in ("科技", "半导体", "通信", "光模块", "算力", "核电"))
+         ),
+         pass_msg="{industry} 主线热度在线，能讲清楚为什么涨",
+         fail_msg="不在大 A 热门主线里，讲不出资金为什么来"),
+    Rule("dragon_head", "只追主线龙头 / 高辨识度", 4,
+         check=lambda f: 0 < f.get("industry_rank", 99) <= 3,
+         pass_msg="行业排名第 {industry_rank}，有龙头辨识度",
+         fail_msg="不是板块龙头，手万哥不爱跟风杂毛"),
+    Rule("stage2_or_pullback", "Stage 2 趋势或强势回调", 4,
+         check=lambda f: f.get("stage_num") == 2 and f.get("pct_from_year_high", -100) >= -35,
+         pass_msg="Stage 2 里回调不深，还在主升浪框架",
+         fail_msg="趋势没确认，或者已经从高位杀太深"),
+    Rule("sentiment_money_effect", "赚钱效应 / 情绪热度强", 3,
+         check=lambda f: f.get("sentiment_heat", 0) >= 60,
+         pass_msg="情绪热度 {sentiment_heat:.0f}，市场还在讨论",
+         fail_msg="热度 {sentiment_heat:.0f} 不够，没赚钱效应"),
+    Rule("event_or_report_node", "财报 / 政策 / 产业催化临近", 3,
+         check=lambda f: f.get("has_positive_catalyst", False) or f.get("policy_tailwind", False),
+         pass_msg="有事件催化，能拿到预期兑现前后",
+         fail_msg="没有明确催化，拿着容易变熬票"),
+    Rule("active_tape", "成交活跃 / 龙虎或放量确认", 3,
+         check=lambda f: f.get("lhb_30d_count", 0) >= 1 or f.get("vol_amplified", False) or f.get("turnover_rate", 0) >= 5,
+         pass_msg="成交活跃，龙虎/放量给了确认",
+         fail_msg="量能不够活，进出不舒服"),
+    Rule("leverage_risk_visible", "杠杆风险可承受", 2,
+         check=lambda f: f.get("leverage_warning", False) is not True and f.get("trap_score", 0) < 70,
+         pass_msg="暂未触发杠杆/杀猪盘风险红线",
+         fail_msg="杠杆或风险信号太重，一把回撤就伤筋动骨"),
+]
+
+
 INVESTOR_RULES: dict[str, list[Rule]] = {
     # Group A · Classic Value
     "buffett": BUFFETT_RULES,
@@ -1135,6 +1171,7 @@ INVESTOR_RULES: dict[str, list[Rule]] = {
     # Group F · 游资 (from YOUZI_RULES_MAP)
     **YOUZI_RULES_MAP,
     "ghzw": GHZW_RULES,  # v3.9.0 · 股海贼王 · 淘股吧十年实盘蒸馏 (规则阈值来自真实交割单)
+    "li_jiuxin": LI_JIUXIN_RULES,  # v3.9.2 · 李久鑫/手万哥 · A 股主线龙头波段 + 杠杆风险偏好
     # Group G · Quant (+1 AQR · v3.7.0)
     "simons": SIMONS_RULES,
     "thorp": THORP_RULES,

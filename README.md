@@ -2,19 +2,19 @@
 
 # 游资（UZI）Skills
 
-*"66 个投资大佬帮你看盘，巴菲特、赵老哥和股海贼王终于坐在了同一张桌子上。"*
+*"67 个投资大佬帮你看盘，巴菲特、赵老哥、股海贼王和手万哥终于坐在了同一张桌子上。"*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-blueviolet)](https://claude.com/product/claude-code)
 [![Dimensions](https://img.shields.io/badge/Dimensions-22-brightgreen)]()
-[![Investors](https://img.shields.io/badge/Investors-66-orange)]()
+[![Investors](https://img.shields.io/badge/Investors-67-orange)]()
 [![Methods](https://img.shields.io/badge/Institutional%20Methods-22-red)]()
 [![Self-Review](https://img.shields.io/badge/Self--Review-13%20checks-blueviolet)](skills/deep-analysis/scripts/lib/self_review.py)
 
-A 股 / 港股 / 美股 · 个股深度分析引擎 · **66 位评审团 × 9 大流派 × 22 维数据 × 22 种机构方法** · 最新 **v3.9.1**：HTML 报告左侧章节导航栏可一键折叠/展开（issue #79）· 完整演进见 [更新日志](#-更新日志)
+A 股 / 港股 / 美股 · 个股深度分析引擎 · **67 位评审团 × 9 大流派 × 22 维数据 × 22 种机构方法** · 最新 **v3.9.1**：HTML 报告左侧章节导航栏可一键折叠/展开（issue #79）· 完整演进见 [更新日志](#-更新日志)
 
-[安装](#安装) · [用法](#用法) · [三档深度](#-三档思考深度v2103-新增) · [Hermes 🆕](INSTALL-HERMES.md) · [评审团](#-66-位评审团) · [Serenity 🆕](#-i-组--serenity--ai-卡位瓶颈猎手) · [机构方法](#-22-种机构级方法) · [自查 gate](#-机械级自查-gatev29-起) · [报告截图](#-报告长什么样) · [FAQ](#-faq) · [入群交流测试](#-测试交流群) · [Contributors](CONTRIBUTORS.md)
+[安装](#安装) · [用法](#用法) · [三档深度](#-三档思考深度v2103-新增) · [Hermes 🆕](INSTALL-HERMES.md) · [评审团](#-67-位评审团) · [Serenity 🆕](#-i-组--serenity--ai-卡位瓶颈猎手) · [机构方法](#-22-种机构级方法) · [自查 gate](#-机械级自查-gatev29-起) · [报告截图](#-报告长什么样) · [FAQ](#-faq) · [入群交流测试](#-测试交流群) · [Contributors](CONTRIBUTORS.md)
 
 **中文** | [English](README_EN.md)
 
@@ -39,14 +39,14 @@ A 股 / 港股 / 美股 · 个股深度分析引擎 · **66 位评审团 × 9 �
 装好后最常用 4 条命令（任何 agent 里直接说）：
 
 ```
-/stock-deep-analyzer:analyze-stock 贵州茅台    ← 完整 22 维 × 66 评委分析（5-8min）
+/stock-deep-analyzer:analyze-stock 贵州茅台    ← 完整 22 维 × 67 评委分析（5-8min）
 /stock-deep-analyzer:quick-scan 002217         ← 30 秒速判
 /stock-deep-analyzer:scan-trap 002217          ← 杀猪盘排查
 /stock-deep-analyzer:dcf 600519                ← DCF 估值专项
 ```
 
 > 💡 **当前最新稳定版 v3.8.1** · 完整演进见 [更新日志](#-更新日志)：
-> - **66 位评审团 · 9 大流派**（v3.7 新增 a16z Andreessen / Naval / 黄仁勋 / 马斯克 / 高瓴张磊 / Burry / Chanos 等 13 位 + 独立 I 组 Serenity AI 卡位猎手）· 242 条量化规则
+> - **67 位评审团 · 9 大流派**（v3.7 新增 a16z Andreessen / Naval / 黄仁勋 / 马斯克 / 高瓴张磊 / Burry / Chanos 等 13 位 + 独立 I 组 Serenity AI 卡位猎手，v3.9 本地新增手万哥）· 249 条量化规则
 > - **Serenity 严谨化**（v3.8）：8 罚分因子 + 3 级证据阶梯（"有定点量产"≈90 分 vs "仅题材"≈60 分）+ 供应链 8 层分层
 > - **Tier-1 五方法**（v3.8）：`/ai-readiness` `/earnings-preview` `/model-update` `/returns` `/rebalance`
 > - **多股对比 & 组合**（v3.6）：`--versus` 2-4 只横向对决 · `--portfolio` CSV 组合健康度 · 暗色模式 + sticky TOC（v3.9.1 起可一键折叠）+ 术语悬浮
@@ -208,7 +208,7 @@ agent 会自动用 `--remote` 启动 Cloudflare Tunnel，给你一个 `https://x
 | `/stock-deep-analyzer:screen 002273` | 5 套量化筛选 · value/growth/quality |
 | `/stock-deep-analyzer:dd 002273` | 尽调清单 · 5 工作流 21 项 |
 | `/stock-deep-analyzer:quick-scan 002273` | 30 秒速判 |
-| `/stock-deep-analyzer:panel-only 600519` | 只看 66 评委投票 |
+| `/stock-deep-analyzer:panel-only 600519` | 只看 67 评委投票 |
 | `/stock-deep-analyzer:scan-trap 002273` | 杀猪盘排查 |
 | `/stock-deep-analyzer:segmental-model 300308` | 分业务收入 bottom-up 建模 · 3 情景 × 3 年 projection · 对 DCF 反向校验 |
 | `/stock-deep-analyzer:ai-readiness 002273` | 🆕 v3.8 · 单票 AI 就绪度/卡位评估 · 3 道 gate → Go/Wait + 评级 |
@@ -277,7 +277,7 @@ python run.py 600519
 |---|---|---|---|
 | **预计耗时** | 1-2 分钟 | 5-8 分钟 | 15-20 分钟 |
 | **fetcher 维度** | 核心 7 维 | 全 22 维 | 全 22 维 + 强化 fallback |
-| **评委数量** | 10 位代表 | 66 位完整 | 66 位 + **Bull-Bear 结构化辩论** |
+| **评委数量** | 10 位代表 | 67 位完整 | 67 位 + **Bull-Bear 结构化辩论** |
 | **机构方法** | 只 DCF | 全 17 种 | 全 17 种 + **Segmental Build-Up** |
 | **ddgs 定性查询** | **全 skip**（省 token）| 按需 · 预算 30 次 | 跑满 · 预算 60 次 |
 | **fund_holders** | Top 5 完整业绩 | Top 20 完整 + 其余清单 | Top 100 完整 |
@@ -314,9 +314,9 @@ python run.py 600519
 
 ---
 
-## 🎭 66 位评审团
+## 🎭 67 位评审团
 
-不是模板话术。每个人有自己的**量化规则集**（共 236 条），给出的建议必须引用具体命中了哪条。
+不是模板话术。每个人有自己的**量化规则集**（共 249 条），给出的建议必须引用具体命中了哪条。
 v3.7.0 起新增 **13 位新晋科技大佬** + 独立的 **I 组 Serenity（AI 卡位/瓶颈猎手）**；v3.9.0 再添从十年实盘交割单蒸馏的 **股海贼王**，覆盖 9 大流派：
 
 | 组 | 风格 | 人数 | 代表人物 |
@@ -432,7 +432,7 @@ python run.py NVDA --school H             # 只看 H 组科技领袖派（黄仁
 
 <img src="docs/screenshots/great-divide.png" width="700" />
 
-### 65 位评审团 · 审判席
+### 67 位评审团 · 审判席
 
 每个人一盏灯——绿色看多、红色看空、灰色中性。
 
@@ -630,7 +630,7 @@ UZI-Skill/
 │   ├── deep-analysis/                  # ★ 主 skill (股票分析)
 │   │   ├── SKILL.md
 │   │   ├── references/                 # 方法论文档
-│   │   ├── assets/                     # HTML 模板 + 65 头像 svg
+│   │   ├── assets/                     # HTML 模板 + 67 头像 svg
 │   │   └── scripts/                    # ← 所有 Python 业务代码
 │   │       ├── run_real_test.py        # legacy stage1/stage2 (v3.1 瘦身 735 行)
 │   │       ├── assemble_report.py      # HTML shell (v3.2 瘦身 587 行)
@@ -655,9 +655,9 @@ UZI-Skill/
 │   │           │   ├── svg_primitives.py     # 19 svg_* + COLOR_*
 │   │           │   ├── dim_viz.py            # 19 _viz_xxx + DIM_VIZ_RENDERERS
 │   │           │   ├── institutional.py      # DCF/LBO/IC/catalyst/competitive
-│   │           │   ├── panel_cards.py        # 66 评委 panel
+│   │           │   ├── panel_cards.py        # 67 评委 panel
 │   │           │   └── special_cards.py      # fund/insights/school_scores
-│   │           ├── investor_criteria.py      # 66 人 × 242 规则
+│   │           ├── investor_criteria.py      # 67 人 × 249 规则
 │   │           ├── investor_evaluator.py     # 规则引擎
 │   │           ├── stock_features.py         # 108 标准化特征
 │   │           ├── playwright_fallback.py    # v2.13 兜底
@@ -690,7 +690,7 @@ UZI-Skill/
 
 ```
 Stage 1 (脚本)          → 数据采集 + 模型计算 + 规则引擎骨架分
-        ⏸️ Agent 介入   → 读数据 → role-play 65 评委 → 写判断 → 审查假设
+        ⏸️ Agent 介入   → 读数据 → role-play 67 评委 → 写判断 → 审查假设
 Stage 2 (脚本)          → 综合研判 + 自动跑 13 条自查 → 报告生成
                          ↑ v2.9 核心：critical 不过 → 拒绝出 HTML
 ```

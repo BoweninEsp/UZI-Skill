@@ -115,8 +115,8 @@ def test_skill_md_no_stale_counts():
         assert not stale, f"{rel} 仍有过时计数: {stale}"
 
 
-def test_evaluate_all_covers_65():
-    """evaluate_all 批量评估覆盖全部 65 人 (INVESTOR_RULES 全注册)."""
+def test_evaluate_all_covers_all_investors():
+    """evaluate_all 批量评估覆盖全部评委 (INVESTOR_RULES 全注册)."""
     from lib.investor_criteria import INVESTOR_RULES
     from lib.investor_db import INVESTORS
-    assert len(INVESTOR_RULES) == len(INVESTORS) == 66  # v3.9.0 +ghzw
+    assert len(INVESTOR_RULES) == len(INVESTORS) == 67  # v3.9.2 +李久鑫/手万哥

@@ -28,7 +28,7 @@ def test_ghzw_in_db_f_group_flagship():
     assert inv is not None, "investor_db 缺 ghzw"
     assert inv["group"] == "F"
     assert inv["tier"] == "flagship"  # 有完整真实数据 · flagship 级
-    assert len(INVESTORS) == 66
+    assert len(INVESTORS) == 67
 
 
 def test_ghzw_rules_registered_data_driven():

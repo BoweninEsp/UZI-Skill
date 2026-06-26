@@ -41,7 +41,7 @@ UZI-Skill/                                  # ← 你 cwd 应该是这里
             │   ├── svg_primitives.py       # 19 个 svg_* + COLOR_*
             │   ├── dim_viz.py              # 19 个 _viz_xxx + DIM_VIZ_RENDERERS
             │   ├── institutional.py        # DCF/LBO/IC memo/catalyst/competitive
-            │   ├── panel_cards.py          # 66 评委 panel 渲染
+            │   ├── panel_cards.py          # 67 评委 panel 渲染
             │   └── special_cards.py        # fund/insights/school_scores/debate
             └── ...（其他 lib 模块 · investor_db / network_preflight / ...）
 ```
@@ -94,10 +94,10 @@ UZI-Skill/                                  # ← 你 cwd 应该是这里
 | 用户信号 | 推荐路径 | 耗时 | 为什么 |
 |---|---|---|---|
 | "快速看看"、"先扫一眼"、`/quick-scan`、`/thesis` | **CLI 直跑 lite** | 30-60s | 7 维核心数据 + 10 投资者，脚本直接出报告 |
-| 明确要求"深度分析"、"估值"、"DCF"、"首次覆盖"、`/ic-memo`、`/initiate` | **全量 agent 流程** | 5-10min | 22 维 + 66 评委 role-play + agent_analysis.json |
+| 明确要求"深度分析"、"估值"、"DCF"、"首次覆盖"、`/ic-memo`、`/initiate` | **全量 agent 流程** | 5-10min | 22 维 + 67 评委 role-play + agent_analysis.json |
 | 未明确 | **默认 medium + CLI 直跑**（仍出完整报告） | 2-4min | v2.10.5 起 CLI 直跑 medium 也能完整出 HTML |
 
-**关键**：从 v2.10.4 起，`run.py` 直跑模式下 `agent_analysis.json` 缺失会自动降级为 warning，**不会 block HTML 生成**。不要为了"跑一个完整流程"强行 role-play 66 评委——那是用户要求"深度"时才需要。
+**关键**：从 v2.10.4 起，`run.py` 直跑模式下 `agent_analysis.json` 缺失会自动降级为 warning，**不会 block HTML 生成**。不要为了"跑一个完整流程"强行 role-play 67 评委——那是用户要求"深度"时才需要。
 
 ### 路径 A · CLI 直跑（快速）
 
@@ -117,7 +117,7 @@ panel_insights / debate_rounds 都限于该派内部分歧。详见 SKILL.md `HA
 2. 自检 self-review（CLI 模式下 agent_analysis 缺失是 warning）
 3. 调 stage2 组装 HTML 报告
 
-**你只需**：读最终 HTML / synthesis.json，向用户汇报核心结论。**不需要** role-play 66 评委。
+**你只需**：读最终 HTML / synthesis.json，向用户汇报核心结论。**不需要** role-play 67 评委。
 
 ### 路径 B · 全量 agent 流程（深度）
 
@@ -183,9 +183,9 @@ Playwright 也抓不到的维度 · 再用 WebSearch / mx_api / 常识补（并�
 
 **3a. 读取 `.cache/{ticker}/panel.json`**
 
-看 66 人各自打了多少分，特别关注 Top 5 Bull 和 Top 5 Bear。
+看 67 人各自打了多少分，特别关注 Top 5 Bull 和 Top 5 Bear。
 
-**3b. 逐组分析 66 评委**
+**3b. 逐组分析 67 评委**
 
 对每组投资者，站在他们的角度思考这只票：
 
@@ -236,7 +236,7 @@ Playwright 也抓不到的维度 · 再用 WebSearch / mx_api / 常识补（并�
 
 告诉用户：
 1. 综合评分 + 定调（值得重仓 / 可以蹲 / 观望 / 谨慎 / 回避）
-2. 66 评委投票分布
+2. 67 评委投票分布
 3. **你自己分析的** Top 3 看多理由 + Top 3 看空理由
 4. DCF 内在价值 vs 当前价
 5. 杀猪盘等级
